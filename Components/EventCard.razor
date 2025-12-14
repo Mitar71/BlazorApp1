@@ -1,0 +1,23 @@
+﻿@using BlazorApp1.Models
+
+@code {
+    [Parameter]
+    public EventModel Event { get; set; } = default!;
+}
+
+<div class="card p-3 m-2 @(Event.IsRegistered ? "registered-card" : "")">
+    <h4>@Event.Name</h4>
+    <p><strong>Datum:</strong> @Event.Date.ToString("dd.MM.yyyy")</p>
+    <p><strong>Lokacija:</strong> @Event.Location</p>
+
+    @if (Event.IsRegistered)
+    {
+        <p class="text-success">✅ Registrovan</p>
+    }
+    else
+    {
+        <a class="btn btn-primary" href="/eventdetails/@Event.Id">Detalji</a>
+    }
+
+</div>
+

@@ -1,0 +1,26 @@
+﻿@page "/"
+@using BlazorApp1.Services
+@using BlazorApp1.Models
+@using BlazorApp1.Components
+@inject EventService EventService
+@inject UserSessionService Session
+
+
+<h2>Lista događaja</h2>
+
+
+<div class="d-flex flex-wrap">
+    @foreach (var ev in events)
+    {
+        <EventCard Event="ev" />
+    }
+</div>
+
+@code {
+    private List<EventModel> events = new();
+
+    protected override void OnInitialized()
+    {
+        events = EventService.GetEvents();
+    }
+}

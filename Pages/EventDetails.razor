@@ -1,0 +1,49 @@
+﻿@page "/eventdetails/{id:int}"
+@using BlazorApp1.Models
+@using BlazorApp1.Services
+@inject EventService EventService
+
+
+<h2>Detalji događaja</h2>
+
+@if (selectedEvent != null)
+{
+    <p><strong>Naziv:</strong> @selectedEvent.Name</p>
+    <p><strong>Datum:</strong> @selectedEvent.Date.ToString("dd.MM.yyyy")</p>
+    <p><strong>Lokacija:</strong> @selectedEvent.Location</p>
+
+    @if (!selectedEvent.IsRegistered)
+    {
+        <button class="btn btn-success" @onclick="Register">Registracija</button>
+    }
+    else
+    {
+        <p class="text-success">Uspešno ste registrovani za ovaj događaj.</p>
+    }
+
+}
+else
+{
+    <p>Događaj nije pronađen.</p>
+}
+
+
+@inject EventService EventService
+
+@code {
+    [Parameter] public int id { get; set; }
+
+    private EventModel? selectedEvent;
+
+    protected override void OnInitialized()
+    {
+        selectedEvent = EventService.GetEventById(id);
+    }
+
+    private void Register()
+    {
+        EventService.RegisterForEvent(id);
+        selectedEvent = EventService.GetEventById(id); // osveži podatke
+    }
+
+}

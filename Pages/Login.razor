@@ -1,0 +1,15 @@
+﻿@page "/login"
+@using BlazorApp1.Services
+@inject UserSessionService Session
+
+<h3>Prijava</h3>
+
+<button class="btn btn-primary" @onclick="DoLogin">Prijavi se</button>
+
+@code {
+    private void DoLogin()
+    {
+        Session.UserName = Environment.MachineName;
+        Session.IsLoggedIn = true;
+    }
+}

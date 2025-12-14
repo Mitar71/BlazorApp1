@@ -1,0 +1,24 @@
+﻿@inherits LayoutComponentBase
+@inject BlazorApp1.Services.UserSessionService Session
+
+<div class="page">
+    <div class="sidebar">
+        <NavMenu />
+    </div>
+
+    <main>
+        <div class="top-row px-4 d-flex justify-content-between align-items-center">
+            <a href="https://learn.microsoft.com/aspnet/core/" target="_blank">About</a>
+
+            @if (Session.IsLoggedIn)
+            {
+                <span class="text-muted">Prijavljen korisnik: <strong>@Session.UserName</strong></span>
+            }
+        </div>
+
+        <article class="content px-4">
+            @Body
+        </article>
+    </main>
+</div>
+
